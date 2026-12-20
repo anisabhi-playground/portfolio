@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>চিঠিপত্র</title>
+  <title>সিল করা চিঠি</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=3" />
 </head>
 <body>
   <main class="page-shell">
     <header class="archive-header">
       <div class="emblem" aria-hidden="true">✉</div>
       <p class="eyebrow">ENCRYPTED POSTAL ARCHIVE</p>
-      <h1 class="main-title">অপরিচিতার কাছে</h1>
+      <h1 class="main-title">সিল করা চিঠি</h1>
       <div class="divider" aria-hidden="true"><span>✦</span></div>
       <p class="subtitle">
         ইমেইলে পাঠানো পাসওয়ার্ডটি ব্যবহার করলে চিঠিটি পেয়ে যাবেন।<br />
@@ -42,7 +42,7 @@
           <div class="envelope-flap" aria-hidden="true"></div>
 
           <div class="postmark" aria-hidden="true">
-            <img class="postmark-seal" src="./bd-post-emblem.png" alt="" width="76" height="78" />
+            <span class="postmark-disc"><img class="postmark-seal" src="./bd-post-emblem.png" alt="" /></span>
             <i></i>
           </div>
 
@@ -138,14 +138,13 @@
     <footer class="page-footer">যত্নে লেখা, সিল করে রাখা <span>♥</span><br /><small>ব্যক্তিগত পেজ · বাংলাদেশ ডাক বিভাগের সাথে সম্পর্কিত নয়</small></footer>
   </main>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=3"></script>
   <script>
     /* শুধু অ্যানিমেশন: app.js-এর অবস্থা বদল লক্ষ্য করে */
     (() => {
       const envelope = document.getElementById("envelope-visual");
       const seal = document.getElementById("wax-seal");
       const status = document.getElementById("status-msg");
-      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let wasOpen = false;
 
       const replay = (name) => {
@@ -155,7 +154,6 @@
       };
 
       const burst = () => {
-        if (calm) return;
         for (let i = 0; i < 14; i += 1) {
           const bit = document.createElement("span");
           bit.className = "burst";
