@@ -190,104 +190,61 @@ body {
   pointer-events: none;
 }
 
-/* বাস্তবসম্মত ডাকটিকিট */
 .envelope-stamp {
   position: absolute;
-  z-index: 2;
   top: 18px;
   right: 18px;
-  width: 64px;
-  height: 72px;
+  width: 62px;
+  height: 66px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 6px;
-  color: #fff6f8;
-  background:
-    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.14), transparent 55%),
-    linear-gradient(165deg, rgba(138, 12, 52, 0.88), rgba(74, 4, 27, 0.92));
-  border: 2px dashed rgba(255, 232, 238, 0.78);
-  outline: 1px solid rgba(255, 210, 222, 0.32);
-  outline-offset: -5px;
-  border-radius: 6px;
-  transform: rotate(3.5deg);
-  box-shadow:
-    0 6px 14px rgba(32, 0, 11, 0.45),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  gap: 4px;
+  border: 1.5px dashed rgba(255, 235, 240, 0.7);
+  border-radius: 10px;
+  background: rgba(70, 0, 24, 0.45);
+  box-shadow: 0 6px 14px rgba(40, 0, 14, 0.4);
 }
 
-.envelope-stamp::before {
-  content: "BD POST";
-  font-size: 0.44rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: rgba(255, 218, 228, 0.78);
-}
+.envelope-stamp span { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.18em; }
+.envelope-stamp strong { font-size: 1.1rem; line-height: 1.1; }
 
-.envelope-stamp span {
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-}
-
-.envelope-stamp strong {
-  font-size: 1.12rem;
-  line-height: 1.05;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-}
-
-/* বাস্তবসম্মত বাংলাদেশ ডাক বিভাগের সিল ও ক্যান্সেলেশন ছাপ */
+/* ডাক-সিল */
 .postmark {
   position: absolute;
-  z-index: 3;
-  top: 46px;
-  right: 54px;
+  z-index: 1;
+  top: 50px;
+  right: 58px;
   display: flex;
   flex-direction: row-reverse;
   align-items: center;
-  gap: 2px;
+  color: rgba(255, 228, 235, 0.55);
   transform: rotate(-12deg);
   pointer-events: none;
-  filter: drop-shadow(0 1px 1px rgba(25, 0, 8, 0.45));
 }
 
 .postmark-ring {
-  position: relative;
-  width: 68px;
-  height: 68px;
+  width: 58px;
+  height: 58px;
+  border: 1.5px solid currentColor;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 226, 234, 0.72);
-  background:
-    url("./bd-post-emblem.png") center / 82% 82% no-repeat,
-    radial-gradient(circle, rgba(130, 8, 44, 0.24) 0%, rgba(130, 8, 44, 0.08) 75%, transparent 100%);
-  background-blend-mode: screen, normal;
-  opacity: 0.88;
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px rgba(255, 228, 235, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.45rem;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
 }
 
-/* ডাক-সিলের ঢেউতোলা ক্যান্সেলেশন রেখা */
+.postmark-ring b { font-size: 0.75rem; }
+
 .postmark i {
-  position: relative;
-  width: 38px;
-  height: 28px;
-  margin-right: -2px;
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      rgba(255, 226, 234, 0.68) 0 1.4px,
-      transparent 1.4px 6.5px
-    );
-  -webkit-mask-image: repeating-linear-gradient(
-    to right,
-    #000 0 4px,
-    rgba(0, 0, 0, 0.45) 4px 8px
-  );
-  mask-image: repeating-linear-gradient(
-    to right,
-    #000 0 4px,
-    rgba(0, 0, 0, 0.45) 4px 8px
-  );
+  width: 34px;
+  height: 24px;
+  background: repeating-linear-gradient(currentColor 0 1.5px, transparent 1.5px 7px);
 }
 
 /* মোমের সিল: দুই টুকরো, খুললে ভেঙে যায় */
@@ -367,7 +324,7 @@ body {
   from { opacity: 0.9; transform: scale(1); }
   to { opacity: 0; transform: scale(2.4); }
 }
-@keyframes postmark-hit { from { transform: scale(1.8) rotate(-6deg); opacity: 0; } }
+@keyframes postmark-hit { from { transform: scale(1.8) rotate(8deg); opacity: 0; } }
 @keyframes burst { to { transform: translate(var(--x), var(--y)) scale(0.4); opacity: 0; } }
 
 /* প্রেরক ও প্রাপক */
@@ -376,15 +333,11 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
-  font-size: clamp(0.6rem, 2.7vw, 0.82rem);
+  gap: 8px;
+  font-size: clamp(0.6rem, 2.9vw, 0.82rem);
 }
 
-.sender-box {
-  position: relative;
-  flex: 0 0 auto;
-  padding: 9px 0 0;
-}
+.sender-box { position: relative; padding: 9px 0 0; }
 
 .sender-box::before {
   content: "";
@@ -397,24 +350,16 @@ body {
 }
 
 .recipient-box {
-  margin-left: auto;
-  max-width: 72%;
-  padding: 9px 12px;
+  padding: 8px 10px;
   border: 1px solid rgba(255, 215, 225, 0.28);
   border-radius: 10px;
   background: rgba(60, 0, 22, 0.32);
-  text-align: left;
 }
 
 .address-heading { margin: 0 0 2px; font-weight: 700; }
 
 .sender-lines,
-.recipient-script {
-  margin: 0;
-  line-height: 1.65;
-  color: rgba(255, 240, 244, 0.93);
-  white-space: pre-line;
-}
+.recipient-script { margin: 0; line-height: 1.6; color: rgba(255, 240, 244, 0.93); }
 
 /* Unlocked Letter Inside Envelope */
 .inside-letter {
@@ -776,3 +721,30 @@ select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .wax-seal, .wax-seal::after, .postmark, .inside-letter { animation: none !important; }
   .seal-half, .wax-seal-inner, .envelope-flap { transition: none !important; }
 }
+
+/* ডাক বিভাগের সিল */
+.postmark { top: 46px; right: 52px; }
+
+.postmark-seal {
+  width: 76px;
+  height: auto;
+  padding: 4px;
+  border-radius: 50%;
+  background: rgba(255, 247, 238, 0.93);
+  box-shadow: 0 4px 10px rgba(40, 0, 14, 0.35);
+}
+
+.page-footer small { font-size: 0.72rem; opacity: 0.8; }
+
+/* স্ট্যাম্পের উপরের ছোট লেখা */
+.envelope-stamp small {
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+}
+.envelope-stamp { height: 72px; }
+
+/* ডাক-সিল স্ট্যাম্পের পাশে, লেখা ঢাকে না */
+.postmark { top: 30px; right: 88px; }
+.postmark-seal { width: 70px; background: rgba(255, 247, 238, 0.88); }
