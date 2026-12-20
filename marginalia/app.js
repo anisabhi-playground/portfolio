@@ -15,10 +15,6 @@ const statusMsg = document.getElementById("status-msg");
 const letterTitleEl = document.getElementById("letter-title");
 const letterBodyEl = document.getElementById("letter-body");
 
-const bgmBar = document.getElementById("bgm-bar");
-const bgmToggleBtn = document.getElementById("bgm-toggle-btn");
-const bgmAudio = document.getElementById("bgm-audio");
-
 const audioBlock = document.getElementById("audio-block");
 const letterAudio = document.getElementById("letter-audio");
 const audioHint = document.getElementById("audio-hint");
@@ -33,13 +29,43 @@ const SALT_LENGTH = 16;
 const IV_LENGTH = 12;
 const CACHE_KEY = "sealed_letters_cache_v2";
 
-// প্রতিটি চিঠি খুললে একবার (লুপ ছাড়া) বাজবে; চাইলে letterId অনুযায়ী আলাদা ফাইলও দিতে পারেন
-const UNLOCK_SOUND_SRC = "./audio.mp3";
-const UNLOCK_SOUND_VOLUME = 0.45;
-const LETTER_SOUND_MAP = {
-  // "01": "./audio.mp3",
-  // "02": "./audio-02.mp3",
-};
+// চিঠি আনলক হলে একবার বাজার সাউন্ড (ভুল পাসওয়ার্ডে বাজবে না, লুপ হবে না)
+const unlockSound = new Audio("./audio.mp3");
+unlockSound.preload = "auto";
+unlockSound.loop = false;
+
+// ক্লিক/Enter-এর মুহূর্তেই ব্রাউজারের অডিও-অনুমতি নেওয়া হয়, নইলে ডিক্রিপ্টের পর বাজতে চায় না
+function primeUnlockSound() {
+  try {
+    unlockSound.muted = true;
+    const p = unlockSound.play();
+    const reset = () => {
+      unlockSound.pause();
+      unlockSound.currentTime = 0;
+      unlockSound.muted = false;
+    };
+    if (p && p.then) p.then(reset).catch(() => { unlockSound.muted = false; });
+    else reset();
+  } catch (_) {
+    unlockSound.muted = false;
+  }
+}
+
+function playUnlockSound() {
+  try {
+    unlockSound.currentTime = 0;
+    unlockSound.muted = false;
+    const p = unlockSound.play();
+    if (p && p.catch) p.catch(() => {});
+  } catch (_) {}
+}
+
+function stopUnlockSound() {
+  try {
+    unlockSound.pause();
+    unlockSound.currentTime = 0;
+  } catch (_) {}
+}
 
 const bundleCache = new Map();
 let availableLetterFiles = new Map([["01", "01.enc"]]);
@@ -53,54 +79,9 @@ function getSelectedFileName() {
   return availableLetterFiles.get(id) || `${id}.enc`;
 }
 
-function stopUnlockSound() {
-  if (bgmAudio) {
-    bgmAudio.pause();
-    bgmAudio.currentTime = 0;
-  }
-  if (bgmToggleBtn) {
-    bgmToggleBtn.textContent = "আবার শুনুন";
-  }
-  if (bgmBar) {
-    bgmBar.classList.add("hidden");
-  }
-}
-
-async function playUnlockSoundOnce(letterId) {
-  if (!bgmAudio) return;
-
-  const src = LETTER_SOUND_MAP[letterId] || UNLOCK_SOUND_SRC;
-  if (!src) return;
-
-  bgmAudio.pause();
-  bgmAudio.loop = false;
-  bgmAudio.volume = UNLOCK_SOUND_VOLUME;
-
-  if (bgmAudio.getAttribute("src") !== src) {
-    bgmAudio.src = src;
-    bgmAudio.load();
-  }
-  bgmAudio.currentTime = 0;
-
-  if (bgmBar) {
-    bgmBar.classList.remove("hidden");
-  }
-
-  try {
-    await bgmAudio.play();
-    if (bgmToggleBtn) bgmToggleBtn.textContent = "বন্ধ করুন";
-  } catch (_) {
-    // ব্রাউজার অটোপ্লে আটকালে ব্যবহারকারী বাটন চেপে চালাতে পারবেন
-    if (bgmToggleBtn) bgmToggleBtn.textContent = "চালু করুন";
-  }
-}
-
 function clearDecryptedMedia() {
-  stopUnlockSound();
-
   if (letterAudio) {
     letterAudio.pause();
-    letterAudio.loop = false;
     letterAudio.removeAttribute("src");
     letterAudio.load();
   }
@@ -126,6 +107,7 @@ function clearDecryptedMedia() {
 }
 
 function closeEnvelopeView(clearPassphrase = false) {
+  stopUnlockSound();
   clearDecryptedMedia();
   if (letterTitleEl) letterTitleEl.textContent = "চিঠি";
   if (letterBodyEl) letterBodyEl.textContent = "";
@@ -352,7 +334,6 @@ function setupAudioPlayer(audioSrc) {
   if (!audioSrc || !letterAudio || !audioBlock) return;
 
   audioBlock.classList.remove("hidden");
-  letterAudio.loop = false;
   letterAudio.src = audioSrc;
   letterAudio.load();
 
@@ -371,8 +352,9 @@ function setupAudioPlayer(audioSrc) {
   );
 }
 
-function openInsideEnvelope(payload, letterId = getSelectedLetterId()) {
+function openInsideEnvelope(payload) {
   clearDecryptedMedia();
+  const letterId = getSelectedLetterId();
 
   const title = payload.title || `Letter ${letterId}`;
   const bodyText = payload.body || payload.text || payload.letter || payload.message || payload.note || "";
@@ -440,6 +422,7 @@ async function handleUnlock() {
     return;
   }
 
+  primeUnlockSound();
   unlockBtn.disabled = true;
   statusMsg.textContent = "খামের সিল খোলা হচ্ছে...";
 
@@ -448,8 +431,8 @@ async function handleUnlock() {
     const decryptedPayload = await decryptBundle(rawBuffer, passphrase);
 
     statusMsg.textContent = "";
-    openInsideEnvelope(decryptedPayload, letterId);
-    await playUnlockSoundOnce(letterId);
+    openInsideEnvelope(decryptedPayload);
+    playUnlockSound();
   } catch (err) {
     closeEnvelopeView(false);
     const errName = err && err.name ? err.name : "Error";
@@ -460,31 +443,6 @@ async function handleUnlock() {
   } finally {
     unlockBtn.disabled = false;
   }
-}
-
-if (bgmToggleBtn && bgmAudio) {
-  bgmToggleBtn.addEventListener("click", async () => {
-    if (!bgmAudio.paused) {
-      bgmAudio.pause();
-      bgmToggleBtn.textContent = "আবার শুনুন";
-      return;
-    }
-
-    if (bgmAudio.ended || bgmAudio.currentTime >= (bgmAudio.duration || 0)) {
-      bgmAudio.currentTime = 0;
-    }
-
-    try {
-      await bgmAudio.play();
-      bgmToggleBtn.textContent = "বন্ধ করুন";
-    } catch (_) {
-      bgmToggleBtn.textContent = "চালু করুন";
-    }
-  });
-
-  bgmAudio.addEventListener("ended", () => {
-    bgmToggleBtn.textContent = "আবার শুনুন";
-  });
 }
 
 if (letterSelect) {
@@ -524,6 +482,8 @@ if (letterAudio) {
   letterAudio.controlsList = "nodownload noplaybackrate";
   letterAudio.disablePictureInPicture = true;
   letterAudio.addEventListener("contextmenu", (e) => e.preventDefault());
+  // চিঠির নিজের ভয়েস চালালে আনলক সাউন্ড থেমে যাবে
+  letterAudio.addEventListener("play", stopUnlockSound);
 }
 
 if (photoFrame) {
