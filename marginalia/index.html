@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>চিঠিপত্র</title>
+  <title>সিল করা চিঠি</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Mina:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=6" />
 </head>
 <body>
   <main class="page-shell">
     <header class="archive-header">
       <div class="emblem" aria-hidden="true">✉</div>
-      <p class="eyebrow"> THE EPISTOLARY ARCHIVE </p>
-      <h1 class="main-title">মৃগাক্ষীর কাছে</h1>
+      <p class="eyebrow">ENCRYPTED POSTAL ARCHIVE</p>
+      <h1 class="main-title">সিল করা চিঠি</h1>
       <div class="divider" aria-hidden="true"><span>✦</span></div>
       <p class="subtitle">
         ইমেইলে পাঠানো পাসওয়ার্ডটি ব্যবহার করলে চিঠিটি পেয়ে যাবেন।<br />
         চিঠি পড়তে না চাইলে, চিঠিটি শুনতেও পারেন।<br />
-        আপনি চিঠি পড়লে কৃতজ্ঞ থাকবো ৷
+        আপনি চিঠি পড়লে অন্তত ভালো লাগবে, ধন্যবাদ ও কৃতজ্ঞতা জানবেন।
       </p>
     </header>
 
@@ -85,6 +85,15 @@
             <rect width="340" height="270" fill="url(#bVig)" />
             <rect x=".6" y=".6" width="338.8" height="268.8" fill="none" stroke="#8d6a38" stroke-opacity=".5" />
           </svg>
+
+          <!-- B: ধন্যবাদ বার্তা (চিঠি খুললে দেখা যায়) -->
+          <p class="greet-note">চিঠি পড়ার জন্য<br /><em>ধন্যবাদ ও কৃতজ্ঞতা</em><br />জানবেন।</p>
+
+          <!-- খামের নিচের মাঝখানে সই (খুললে ফুটে ওঠে) -->
+          <div class="env-signoff">
+            <p class="signoff-thanks">ধন্যবাদ ও কৃতজ্ঞতায়</p>
+            <p class="signoff-name">আপনার অপরিচিত যুবক</p>
+          </div>
 
           <!-- ডাকটিকিট -->
           <div class="envelope-stamp">
@@ -176,6 +185,11 @@
                 </g>
                 <polygon points="1,129 339,129 170,2" fill="none" stroke="#8d6a38" stroke-opacity=".5" stroke-width="1" />
               </svg>
+              <!-- A: স্বাগত নাম (এখানে নাম বদলানো যায়) -->
+              <div class="greet-name">
+                <p class="greet-name-text">মিজ লাবণ্য</p>
+                <p class="greet-orn" aria-hidden="true"><i></i><b>✦</b><i></i></p>
+              </div>
             </div>
           </div>
 
@@ -217,6 +231,7 @@
               <canvas id="letter-canvas" aria-label="চিঠির আলোকচিত্র"></canvas>
             </div>
           </div>
+
         </div>
       </div>
     </section>
@@ -247,7 +262,7 @@
     <footer class="page-footer">যত্নে লেখা, সিল করে রাখা <span>♥</span><br /><small>ব্যক্তিগত পেজ · বাংলাদেশ ডাক বিভাগের সাথে সম্পর্কিত নয়</small></footer>
   </main>
 
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=6"></script>
   <script>
     /* শুধু অ্যানিমেশন: app.js-এর অবস্থা বদল লক্ষ্য করে */
     (() => {
