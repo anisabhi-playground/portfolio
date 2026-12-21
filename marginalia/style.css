@@ -564,3 +564,120 @@ select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   30% { opacity: 1; }
   to { opacity: 1; transform: none; }
 }
+
+/* SolaimanLipi: ফন্ট ফাইলটা index.html-এর পাশে SolaimanLipi.ttf নামে রাখুন */
+@font-face {
+  font-family: "SolaimanLipi";
+  src: local("SolaimanLipi"), local("Solaiman Lipi"), url("./SolaimanLipi.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* ===== স্বাগত বার্তা: A (নাম) ও B (ধন্যবাদ) ===== */
+.greet-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 43%;
+  text-align: center;
+  pointer-events: none;
+}
+
+.greet-name-text {
+  margin: 0;
+  font-family: "Mina", "Hind Siliguri", serif;
+  font-size: 0.9rem;
+  font-size: clamp(0.78rem, 4.3cqw, 1.02rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #6b1a2b;
+  text-shadow: 0 1px 0 rgba(255, 244, 218, 0.7);
+  opacity: 0;
+  clip-path: inset(-10% 100% -10% 0);
+}
+
+.greet-orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 3px 0 0;
+  color: #8a5a2a;
+  font-size: 0.5rem;
+  opacity: 0;
+}
+
+.greet-orn i { width: 24px; height: 1px; background: linear-gradient(90deg, transparent, #8a5a2a); }
+.greet-orn i:last-child { transform: scaleX(-1); }
+.greet-orn b { font-weight: 400; }
+
+.greet-note {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 11%;
+  width: 56%;
+  margin: 0 0 0 -28%;
+  text-align: center;
+  font-family: "Mina", "Hind Siliguri", serif;
+  font-size: 0.7rem;
+  font-size: clamp(0.58rem, 3.4cqw, 0.8rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: #4b2f1f;
+  text-shadow: 0 1px 0 rgba(255, 246, 225, 0.75);
+  pointer-events: none;
+  opacity: 0;
+  clip-path: inset(-10% 100% -10% 0);
+}
+
+.greet-note em { font-style: normal; font-weight: 700; color: #8f2d24; }
+
+/* খোলার পর কলমে লেখার মতো করে ফুটে ওঠে */
+.envelope-visual.is-open .greet-name-text { animation: ink-in 1.2s 1.3s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.envelope-visual.is-open .greet-orn { animation: fade-in 0.8s 2.2s ease forwards; }
+.envelope-visual.is-open .greet-note { animation: ink-in 1.4s 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+/* খুললে খামের ওপরের প্রেরক-প্রাপক মিলিয়ে যায়, আবার সিল করলে ফিরে আসে */
+.envelope-addresses { transition: opacity 0.9s ease 0.9s; }
+.envelope-visual.is-open .envelope-addresses { opacity: 0; transition: opacity 0.5s ease 0s; }
+
+@keyframes ink-in {
+  from { opacity: 0; clip-path: inset(-10% 100% -10% 0); transform: translateY(4px); }
+  15% { opacity: 1; }
+  to { opacity: 1; clip-path: inset(-10% -4% -10% -4%); transform: none; }
+}
+@keyframes fade-in { to { opacity: 0.9; } }
+
+
+/* ===== খামের নিচের মাঝখানে সই ===== */
+.env-signoff {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 7%;
+  width: 50%;
+  margin-left: -25%;
+  text-align: center;
+  font-family: "SolaimanLipi", "Mina", "Hind Siliguri", sans-serif;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.signoff-thanks {
+  margin: 0 0 1px;
+  font-size: 0.74rem;
+  font-size: clamp(0.6rem, 3.6cqw, 0.86rem);
+  line-height: 1.4;
+  color: #5a3a24;
+}
+
+.signoff-name {
+  margin: 0;
+  font-size: 0.9rem;
+  font-size: clamp(0.74rem, 4.4cqw, 1.06rem);
+  line-height: 1.4;
+  color: #6b1a2b;
+  text-shadow: 0 1px 0 rgba(255, 246, 225, 0.7);
+}
+
+.envelope-visual.is-open .env-signoff { animation: ink-in 1.4s 2.3s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
