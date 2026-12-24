@@ -5,162 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anis Avi | Portfolio</title>
 <meta name="description" content="Anis Avi: Chittagong University graduate and job aspirant. Services, journal, notes and contact.">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#e9e7e2;--card:#f8f7f4;--ink:#141413;--mute:#6f6d67;--line:#dad7d0;--accent:#ff5b22;--invert:#141413;--on:#f8f7f4;--r:24px;
-  --mono:"IBM Plex Mono",ui-monospace,monospace}
-[data-theme=dark]{--bg:#0b0b0c;--card:#161618;--ink:#f1efea;--mute:#96938c;--line:#28282b;--invert:#f1efea;--on:#141413}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-wrap:anywhere;transition:background .3s,color .3s;padding-bottom:96px}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1080px;margin:auto;padding:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative;overflow:hidden}
-a.card,button.card{display:block;text-align:left;width:100%;transition:transform .25s,border-color .25s}
-a.card:hover,button.card:hover{transform:translateY(-3px);border-color:var(--ink)}
-a.card:active,button.card:active{transform:scale(.98)}
-.full{grid-column:1/-1}
-.label{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:block}
-.title{font-size:1.1rem;font-weight:500;line-height:1.25;display:block;margin-top:6px}
-.arrow{position:absolute;right:14px;bottom:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
-a.card:hover .arrow{background:var(--ink);color:var(--card);transform:rotate(45deg)}
-.tile{min-height:148px}
-
-/* hero */
-.intro{display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:22px}
-.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.logo{width:44px;height:44px;border-radius:14px;background:var(--invert);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:1.4rem}
-.clock{text-align:right;font-family:var(--mono)}
-.clock b{display:block;font-size:1.7rem;font-weight:500;line-height:1.1}
-h1{font-size:clamp(2.3rem,9vw,3.9rem);line-height:1;letter-spacing:-.035em;font-weight:700}
-h1 em{font-style:normal;color:var(--accent)}
-.lead{color:var(--mute);margin-top:14px;max-width:34ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:8px 14px;transition:.2s}
-a.chip:hover{background:var(--ink);color:var(--card)}
-.photo{padding:0;aspect-ratio:4/5;background:linear-gradient(160deg,#ff8a4c,#d92d0f)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s}
-.photo:hover img{filter:none}
-.initial{position:absolute;inset:0;display:grid;place-items:center;font-size:8rem;font-weight:700;color:#fff}
-.tag{position:absolute;left:12px;bottom:12px;background:rgba(20,20,19,.72);color:#fff;border-radius:99px;padding:6px 12px;font-family:var(--mono);font-size:.7rem}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2fc25b;margin-right:8px;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,194,91,.55)}70%{box-shadow:0 0 0 9px rgba(47,194,91,0)}100%{box-shadow:0 0 0 0 rgba(47,194,91,0)}}
-.dark{background:var(--invert);color:var(--on);border-color:var(--invert)}
-.dark .label{color:inherit;opacity:.6}
-.sun{font-size:2rem;line-height:1;display:block;margin-bottom:26px}
-.hot{background:var(--accent);border-color:var(--accent);color:#141413}
-.hot .label{color:#141413}
-.hot .arrow{border-color:#141413}
-.hot .title{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:700;letter-spacing:-.03em;margin:8px 40px 18px 0;line-height:1.05}
-.marquee{overflow:hidden;margin-top:16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
-.track{display:flex;width:max-content;animation:slide 18s linear infinite}
-.track .chip{margin-right:8px;white-space:nowrap}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* sections */
-section{padding-top:56px;scroll-margin-top:8px}
-.head{display:flex;align-items:baseline;gap:12px;margin:0 6px 16px}
-.head span{font-family:var(--mono);font-size:.75rem;color:var(--accent)}
-h2{font-size:clamp(1.9rem,7vw,2.8rem);letter-spacing:-.03em;line-height:1.1}
-h3{font-size:1.15rem;font-weight:500;line-height:1.3;margin:6px 0}
-.sub{color:var(--mute);font-size:.95rem}
-.big{font-size:clamp(1.2rem,4.5vw,1.65rem);line-height:1.4;letter-spacing:-.01em}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.num{font-family:var(--mono);font-size:2.2rem;color:var(--accent);line-height:1;display:block;margin-bottom:18px}
-.item{padding:12px 0;border-top:1px solid var(--line)}
-.item:first-of-type{margin-top:8px}
-.stars{color:var(--accent);letter-spacing:3px}
-.file{display:flex;justify-content:space-between;gap:10px}
-.empty{font-family:var(--mono);font-size:.8rem;color:var(--mute)}
-.contact a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-top:1px solid var(--line);font-size:clamp(1.5rem,6vw,2.4rem);font-weight:500;transition:.25s}
-.contact a:first-child{border-top:0}
-.contact a:hover{color:var(--accent);padding-left:8px}
-footer{text-align:center;padding:40px 16px 10px}
-
-/* floating dock */
-.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;gap:2px;padding:6px;border-radius:99px;background:rgba(20,20,19,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f8f7f4;box-shadow:0 12px 32px rgba(0,0,0,.28);white-space:nowrap}
-.dock a,.dock button{border:0;background:none;color:inherit;border-radius:99px;padding:10px 11px;font-size:.8rem}
-.dock a.on{background:#f8f7f4;color:#141413}
-
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
-.reveal.in{opacity:1;transform:none}
-
-@media(min-width:760px){
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .intro{grid-column:span 2;grid-row:span 2}
-  .photo{grid-column:span 1;grid-row:span 2;aspect-ratio:auto;min-height:420px}
-  .two{grid-column:span 2}
-  .three{grid-column:span 3}
-  .third{grid-column:span 2}
-  .dock a,.dock button{padding:10px 18px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-@media(max-width:400px){.dock a,.dock button{padding:10px 6px;font-size:.72rem}}
-
-/* photo slider */
-.photo img{opacity:0;transform:scale(1.08);filter:none;transition:opacity 1s,transform 4s}
-.photo img.show{opacity:1;transform:none}
-.photo:hover img{filter:none}
-.dots{position:absolute;right:14px;bottom:18px;display:flex;gap:6px;z-index:2}
-.dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.55);transition:.3s}
-.dots i.on{width:20px;background:#fff}
-.tag{z-index:2}
-/* clickable topics */
-.topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.topics a{font-size:.85rem;border:1px solid var(--line);border-radius:99px;padding:8px 14px}
-.topics a:hover,.topics a:active{background:var(--accent);border-color:var(--accent);color:#141413}
-.go{display:inline-block;margin-top:16px;font-weight:700;border-bottom:2px solid var(--accent)}
-.prose p+p{margin-top:14px}
-/* request form */
-.form{display:grid;gap:10px;margin-top:12px}
-.form input,.form select,.form textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px}
-.btn{border:0;background:var(--accent);color:#141413;border-radius:99px;padding:14px 22px;font-weight:700}
-/* contact */
-.talk{border-radius:32px;padding:34px 20px 20px;color:#f8f7f4;background:radial-gradient(120% 80% at 100% 0,#ff5b22 0,transparent 55%),radial-gradient(90% 70% at 0 100%,#7a1f86 0,transparent 60%),#121214}
-.talk h2{font-size:clamp(2.6rem,11vw,5rem);line-height:.98}
-.talk>p{opacity:.75;margin:14px 0 26px;max-width:36ch}
-.way{display:flex;align-items:center;gap:14px;padding:14px;margin-top:10px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);transition:.25s}
-.way:hover{background:#f8f7f4;color:#141413;transform:translateY(-3px)}
-.way b{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#f8f7f4;color:#141413}
-.way small{display:block;opacity:.65}
-.way span{min-width:0;flex:1}
-.copy{margin-top:14px;background:none;border:1px dashed rgba(255,255,255,.4);color:inherit;border-radius:99px;padding:10px 18px}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="stage hero" id="stage" aria-label="Photo gallery">
+  <div class="side tl"><hr><small>Read<br>Travel<br>Learn<br>Serve</small></div>
+  <div class="side l"><span class="n" id="num">01</span><hr><strong>Anis<br>Avi</strong><small>Chittagong University<br>Graduate</small></div>
+  <div class="side r t"><small>Kurigram<br>Bangladesh</small><hr></div>
+  <div class="side r m"><small>More<br>than<br>a<br>degree</small></div>
+  <div class="side r b"><small>Job<br>aspirant<br>to serve<br>the nation</small><hr></div>
+</header>
+
 <main class="wrap">
-  <header class="grid" id="home">
-    <div class="card intro full">
-      <div class="row">
-        <div class="logo">A</div>
-        <div class="clock"><span class="label" id="day"></span><b id="time">--:--</b></div>
+  
+
+  <section id="intro" style="padding-top:12px">
+    <div class="grid">
+      <div class="card intro full" style="gap:26px">
+        <div class="row"><div class="logo">A</div><div class="clock"><span class="label" id="day"></span><b id="time">--:--</b></div></div>
+        <div>
+          <h1>Hi, I'm <em>Anis Avi</em>.</h1>
+          <p class="title">Chittagong University Graduate</p>
+          <p class="lead">Job aspirant, working to serve the nation.</p>
+        </div>
+        <div class="chips">
+          <a class="chip" href="https://www.facebook.com/Anis.Aavi" target="_blank" rel="noopener">Facebook ↗</a>
+          <a class="chip" href="https://www.instagram.com/anis.aavi" target="_blank" rel="noopener">Instagram ↗</a>
+          <a class="chip" href="mailto:anisavi@std.cu.ac.bd">Email ↗</a>
+          <button class="chip" data-theme-btn style="background:none;color:inherit"><span id="mode"></span></button>
+        </div>
       </div>
-      <div>
-        <h1>Hi, I'm <em>Anis Avi</em>.</h1>
-        <p class="title">Chittagong University Graduate</p>
-        <p class="lead">Job aspirant, working to serve the nation.</p>
-      </div>
-      <div class="chips">
-        <a class="chip" href="https://www.facebook.com/Anis.Aavi" target="_blank" rel="noopener">Facebook ↗</a>
-        <a class="chip" href="https://www.instagram.com/anis.aavi" target="_blank" rel="noopener">Instagram ↗</a>
-        <a class="chip" href="mailto:anisavi@std.cu.ac.bd">Email ↗</a>
-      </div>
+      <a class="card hot full" href="#contact"><span class="label">Say hello 👋</span><span class="title">Let's work together</span><span class="arrow">↗</span></a>
     </div>
-
-    <div class="card photo full" id="photo"><div class="initial">A</div><span class="tag">📍 Kurigram, Bangladesh</span><div class="dots"></div></div>
-
-    <div class="card tile"><span class="label">Status</span><span class="title"><i class="dot"></i>Available</span></div>
-    <button class="card tile dark" data-theme-btn><span class="sun">☀</span><span class="label">Tap to switch</span><span class="title" id="mode">Dark mode</span></button>
-    <a class="card hot full" href="#contact"><span class="label">Say hello 👋</span><span class="title">Let's work together</span><span class="arrow">↗</span></a>
-    <a class="card tile" href="#about"><span class="label">About</span><span class="title">Details of me</span><span class="arrow">↗</span></a>
-    <a class="card tile" href="#services"><span class="label">Services</span><span class="title">How I can help</span><span class="arrow">↗</span></a>
-    <a class="card tile" href="#activity"><span class="label">Journal</span><span class="title">Books, films & travel</span><span class="arrow">↗</span></a>
-    <a class="card tile" href="#files"><span class="label">Resources</span><span class="title">PDFs & notes</span><span class="arrow">↗</span></a>
-    <a class="card full" href="#aspirant"><span class="label">Aspiration</span><span class="title" style="margin-right:44px">Life after graduation</span><span class="arrow">↗</span></a>
-  </header>
+  </section>
 
   <section id="about">
     <div class="head"><span>01</span><h2>Details of me</h2></div>
@@ -219,9 +97,17 @@ footer{text-align:center;padding:40px 16px 10px}
     </div>
   </section>
 
+  <section id="bcs">
+    <div class="head"><span>06</span><h2>Let's talk about BCS &amp; stuff</h2></div>
+    <p class="sub" style="margin:0 6px 14px">Notes and tips from my preparation. Pick a stage, then a subject.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="subs" id="subs"></div>
+    <div class="grid" id="posts"></div>
+  </section>
+
   <section id="contact">
     <div class="talk reveal">
-      <span class="label" style="color:inherit">06 · Contact</span>
+      <span class="label" style="color:inherit">07 · Contact</span>
       <h2>Let's<br>talk.</h2>
       <p>A question, a problem or just a hello. My inbox is open.</p>
       <a class="way" href="mailto:anisavi@std.cu.ac.bd?subject=Hello%20Anis"><b>@</b><span>Email<small>anisavi@std.cu.ac.bd</small></span>↗</a>
@@ -234,94 +120,10 @@ footer{text-align:center;padding:40px 16px 10px}
 </main>
 
 <nav class="dock" aria-label="Main">
-  <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#activity">Journal</a><a href="#contact">Contact</a>
+  <a href="#home">Home</a><a href="#services">Services</a><a href="#activity">Journal</a><a href="#bcs">BCS</a><a href="#contact">Contact</a>
   <button data-theme-btn aria-label="Switch light or dark mode">◐</button>
 </nav>
-<script>
-const EMAIL = "anisavi@std.cu.ac.bd";
-const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
-const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; };
-const mail = (subject, body) => "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-
-/* service topics open an email with the subject filled in */
-$$("[data-service]").forEach(box => box.querySelectorAll("a").forEach(a => {
-  const s = box.dataset.service + " - " + a.textContent;
-  a.href = mail(s, "Hello Anis,\n\nI need help with: " + a.textContent + "\n\n");
-}));
-
-$("#request").onsubmit = e => {
-  e.preventDefault();
-  const kind = $("#kind").value, topic = $("#topic").value.trim(), who = $("#who").value.trim();
-  location.href = mail(kind + " request - " + topic, "Hello Anis,\n\nPlease send me " + kind + " on: " + topic + "\n\n" + who);
-};
-
-$("#copy").onclick = async () => {
-  try{ await navigator.clipboard.writeText(EMAIL); $("#copy").textContent = "Copied ✓"; }
-  catch(e){ $("#copy").textContent = EMAIL; }
-};
-
-/* photo slider: photo1.jpg, photo2.jpg, photo3.jpg */
-Promise.all([1,2,3].map(n => new Promise(done => {
-  const i = new Image(); i.alt = "Anis Avi, photo " + n;
-  i.onload = () => done(i); i.onerror = () => done(null); i.src = "photo" + n + ".jpg";
-}))).then(all => {
-  const imgs = all.filter(Boolean);
-  if(!imgs.length) return;
-  $("#photo .initial").remove();
-  imgs.forEach(i => $("#photo").prepend(i));
-  const dots = imgs.map(() => $(".dots").appendChild(el("i")));
-  let at = 0;
-  const show = n => { at = n % imgs.length; imgs.forEach((im,k) => { im.classList.toggle("show", k === at); dots[k].classList.toggle("on", k === at); }); };
-  show(0);
-  if(imgs.length > 1){ setInterval(() => show(at + 1), 3500); $("#photo").onclick = () => show(at + 1); }
-});
-
-/* journal and files come from data.json (edited with admin.html) */
-function fill(id, list, make){
-  const box = $("#" + id);
-  if(!list || !list.length) return box.append(el("div","item empty","Coming soon"));
-  list.forEach(x => box.append(make(x)));
-}
-const when = d => d ? new Date(d + "T00:00").toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"}) : "";
-function entry(title, date, extra, stars){
-  const d = el("div","item");
-  d.append(el("h3","",title));
-  if(stars) d.append(el("div","stars","★".repeat(stars) + "☆".repeat(5 - stars)));
-  if(extra) d.append(el("p","sub",extra));
-  if(date) d.append(el("span","label",when(date)));
-  return d;
-}
-const file = f => { const a = el("a","item file"); a.href = f.file; a.target = "_blank"; a.append(el("span","",f.title), el("span","","↓")); return a; };
-
-fetch("data.json", {cache:"no-store"}).then(r => r.json()).catch(() => ({})).then(d => {
-  fill("books", d.books, b => entry(b.title, b.date, b.note));
-  fill("movies", d.movies, m => entry(m.title, m.date, m.note, Math.max(0, Math.min(5, +m.rating || 0))));
-  fill("places", d.places, p => entry(p.title, p.date, p.note));
-  fill("pdfs", d.pdfs, file);
-  fill("notes", d.notes, file);
-});
-
-function tick(){
-  const d = new Date(), z = {timeZone:"Asia/Dhaka"};
-  $("#time").textContent = d.toLocaleTimeString("en-GB", {...z, hour:"2-digit", minute:"2-digit"});
-  $("#day").textContent = d.toLocaleDateString("en-GB", {...z, weekday:"long"});
-}
-tick(); setInterval(tick, 10000);
-
-function setTheme(t){ document.documentElement.dataset.theme = t; $("#mode").textContent = t === "dark" ? "Light mode" : "Dark mode"; }
-let saved; try{ saved = localStorage.getItem("theme"); }catch(e){}
-setTheme(saved || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"));
-$$("[data-theme-btn]").forEach(b => b.onclick = () => {
-  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  setTheme(t); try{ localStorage.setItem("theme", t); }catch(e){}
-});
-
-const show = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); show.unobserve(e.target); } }), {threshold:.05});
-$$(".reveal").forEach(e => show.observe(e));
-const spy = new IntersectionObserver(es => es.forEach(e => {
-  if(e.isIntersecting) $$(".dock a").forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
-}), {rootMargin:"-40% 0px -55% 0px"});
-$$("#home,section").forEach(s => spy.observe(s));
-</script>
+<script src="bcs-config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
