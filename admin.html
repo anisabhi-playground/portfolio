@@ -5,129 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Site editor</title>
-<style>
-:root{--bg:#e9e7e2;--card:#f8f7f4;--ink:#141413;--mute:#6f6d67;--line:#dad7d0;--accent:#ff5b22;--invert:#141413;--on:#f8f7f4;--r:24px;
-  --mono:"IBM Plex Mono",ui-monospace,monospace}
-[data-theme=dark]{--bg:#0b0b0c;--card:#161618;--ink:#f1efea;--mute:#96938c;--line:#28282b;--invert:#f1efea;--on:#141413}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-wrap:anywhere;transition:background .3s,color .3s;padding-bottom:96px}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1080px;margin:auto;padding:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative;overflow:hidden}
-a.card,button.card{display:block;text-align:left;width:100%;transition:transform .25s,border-color .25s}
-a.card:hover,button.card:hover{transform:translateY(-3px);border-color:var(--ink)}
-a.card:active,button.card:active{transform:scale(.98)}
-.full{grid-column:1/-1}
-.label{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:block}
-.title{font-size:1.1rem;font-weight:500;line-height:1.25;display:block;margin-top:6px}
-.arrow{position:absolute;right:14px;bottom:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
-a.card:hover .arrow{background:var(--ink);color:var(--card);transform:rotate(45deg)}
-.tile{min-height:148px}
-
-/* hero */
-.intro{display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:22px}
-.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.logo{width:44px;height:44px;border-radius:14px;background:var(--invert);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:1.4rem}
-.clock{text-align:right;font-family:var(--mono)}
-.clock b{display:block;font-size:1.7rem;font-weight:500;line-height:1.1}
-h1{font-size:clamp(2.3rem,9vw,3.9rem);line-height:1;letter-spacing:-.035em;font-weight:700}
-h1 em{font-style:normal;color:var(--accent)}
-.lead{color:var(--mute);margin-top:14px;max-width:34ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:8px 14px;transition:.2s}
-a.chip:hover{background:var(--ink);color:var(--card)}
-.photo{padding:0;aspect-ratio:4/5;background:linear-gradient(160deg,#ff8a4c,#d92d0f)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s}
-.photo:hover img{filter:none}
-.initial{position:absolute;inset:0;display:grid;place-items:center;font-size:8rem;font-weight:700;color:#fff}
-.tag{position:absolute;left:12px;bottom:12px;background:rgba(20,20,19,.72);color:#fff;border-radius:99px;padding:6px 12px;font-family:var(--mono);font-size:.7rem}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2fc25b;margin-right:8px;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,194,91,.55)}70%{box-shadow:0 0 0 9px rgba(47,194,91,0)}100%{box-shadow:0 0 0 0 rgba(47,194,91,0)}}
-.dark{background:var(--invert);color:var(--on);border-color:var(--invert)}
-.dark .label{color:inherit;opacity:.6}
-.sun{font-size:2rem;line-height:1;display:block;margin-bottom:26px}
-.hot{background:var(--accent);border-color:var(--accent);color:#141413}
-.hot .label{color:#141413}
-.hot .arrow{border-color:#141413}
-.hot .title{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:700;letter-spacing:-.03em;margin:8px 40px 18px 0;line-height:1.05}
-.marquee{overflow:hidden;margin-top:16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
-.track{display:flex;width:max-content;animation:slide 18s linear infinite}
-.track .chip{margin-right:8px;white-space:nowrap}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* sections */
-section{padding-top:56px;scroll-margin-top:8px}
-.head{display:flex;align-items:baseline;gap:12px;margin:0 6px 16px}
-.head span{font-family:var(--mono);font-size:.75rem;color:var(--accent)}
-h2{font-size:clamp(1.9rem,7vw,2.8rem);letter-spacing:-.03em;line-height:1.1}
-h3{font-size:1.15rem;font-weight:500;line-height:1.3;margin:6px 0}
-.sub{color:var(--mute);font-size:.95rem}
-.big{font-size:clamp(1.2rem,4.5vw,1.65rem);line-height:1.4;letter-spacing:-.01em}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.num{font-family:var(--mono);font-size:2.2rem;color:var(--accent);line-height:1;display:block;margin-bottom:18px}
-.item{padding:12px 0;border-top:1px solid var(--line)}
-.item:first-of-type{margin-top:8px}
-.stars{color:var(--accent);letter-spacing:3px}
-.file{display:flex;justify-content:space-between;gap:10px}
-.empty{font-family:var(--mono);font-size:.8rem;color:var(--mute)}
-.contact a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-top:1px solid var(--line);font-size:clamp(1.5rem,6vw,2.4rem);font-weight:500;transition:.25s}
-.contact a:first-child{border-top:0}
-.contact a:hover{color:var(--accent);padding-left:8px}
-footer{text-align:center;padding:40px 16px 10px}
-
-/* floating dock */
-.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;gap:2px;padding:6px;border-radius:99px;background:rgba(20,20,19,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f8f7f4;box-shadow:0 12px 32px rgba(0,0,0,.28);white-space:nowrap}
-.dock a,.dock button{border:0;background:none;color:inherit;border-radius:99px;padding:10px 11px;font-size:.8rem}
-.dock a.on{background:#f8f7f4;color:#141413}
-
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
-.reveal.in{opacity:1;transform:none}
-
-@media(min-width:760px){
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .intro{grid-column:span 2;grid-row:span 2}
-  .photo{grid-column:span 1;grid-row:span 2;aspect-ratio:auto;min-height:420px}
-  .two{grid-column:span 2}
-  .three{grid-column:span 3}
-  .third{grid-column:span 2}
-  .dock a,.dock button{padding:10px 18px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-@media(max-width:400px){.dock a,.dock button{padding:10px 6px;font-size:.72rem}}
-
-/* photo slider */
-.photo img{opacity:0;transform:scale(1.08);filter:none;transition:opacity 1s,transform 4s}
-.photo img.show{opacity:1;transform:none}
-.photo:hover img{filter:none}
-.dots{position:absolute;right:14px;bottom:18px;display:flex;gap:6px;z-index:2}
-.dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.55);transition:.3s}
-.dots i.on{width:20px;background:#fff}
-.tag{z-index:2}
-/* clickable topics */
-.topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.topics a{font-size:.85rem;border:1px solid var(--line);border-radius:99px;padding:8px 14px}
-.topics a:hover,.topics a:active{background:var(--accent);border-color:var(--accent);color:#141413}
-.go{display:inline-block;margin-top:16px;font-weight:700;border-bottom:2px solid var(--accent)}
-.prose p+p{margin-top:14px}
-/* request form */
-.form{display:grid;gap:10px;margin-top:12px}
-.form input,.form select,.form textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px}
-.btn{border:0;background:var(--accent);color:#141413;border-radius:99px;padding:14px 22px;font-weight:700}
-/* contact */
-.talk{border-radius:32px;padding:34px 20px 20px;color:#f8f7f4;background:radial-gradient(120% 80% at 100% 0,#ff5b22 0,transparent 55%),radial-gradient(90% 70% at 0 100%,#7a1f86 0,transparent 60%),#121214}
-.talk h2{font-size:clamp(2.6rem,11vw,5rem);line-height:.98}
-.talk>p{opacity:.75;margin:14px 0 26px;max-width:36ch}
-.way{display:flex;align-items:center;gap:14px;padding:14px;margin-top:10px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);transition:.25s}
-.way:hover{background:#f8f7f4;color:#141413;transform:translateY(-3px)}
-.way b{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#f8f7f4;color:#141413}
-.way small{display:block;opacity:.65}
-.way span{min-width:0;flex:1}
-.copy{margin-top:14px;background:none;border:1px dashed rgba(255,255,255,.4);color:inherit;border-radius:99px;padding:10px 18px}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="wrap" style="max-width:560px">
@@ -166,98 +44,22 @@ footer{text-align:center;padding:40px 16px 10px}
       <button class="btn">Upload photo</button>
     </form></div>
 
+  <div class="card" style="margin-top:10px"><span class="label">Add a BCS post</span>
+    <form class="form" id="bform">
+      <select id="bstage"></select>
+      <select id="bsubject"></select>
+      <input id="btitle" placeholder="Title" required>
+      <input id="bdate" type="date" required>
+      <textarea id="btext" rows="7" placeholder="Write your information here" required></textarea>
+      <label class="sub">Photo (optional)</label><input id="bimg" type="file" accept="image/*">
+      <label class="sub">PDF (optional)</label><input id="bpdf" type="file" accept=".pdf">
+      <button class="btn">Publish BCS post</button>
+    </form></div>
+
   <div class="card" style="margin-top:10px"><span class="label">Remove entries</span>
     <button class="btn" id="load" style="margin-top:12px">Show my entries</button><div id="list"></div></div>
 </main>
-<script>
-const $ = s => document.querySelector(s);
-const say = t => { $("#msg").textContent = t; };
-const KEYS = ["owner","repo","token"];
-try{ KEYS.forEach(k => $("#"+k).value = localStorage.getItem("ed_"+k) || ""); $("#keep").checked = !!$("#token").value; }catch(e){}
-$("#date").valueAsDate = new Date();
-
-function remember(){
-  try{ KEYS.forEach(k => {
-    if(k !== "token" || $("#keep").checked) localStorage.setItem("ed_"+k, $("#"+k).value.trim());
-    else localStorage.removeItem("ed_"+k);
-  }); }catch(e){}
-}
-$("#keep").onchange = remember;
-
-async function api(path, body){
-  const [o,r,t] = KEYS.map(k => $("#"+k).value.trim());
-  if(!o || !r || !t) throw new Error("Fill in username, repository and token first.");
-  const res = await fetch(`https://api.github.com/repos/${o}/${r}/contents/${path}`, {
-    method: body ? "PUT" : "GET", cache: "no-store",
-    headers: {Authorization: "Bearer " + t, Accept: "application/vnd.github+json"},
-    body: body && JSON.stringify(body)
-  });
-  if(res.status === 404 && !body) return null;
-  if(!res.ok) throw new Error("GitHub said " + res.status + ". Check the name and token permission.");
-  remember();
-  return res.json();
-}
-const toB64 = text => btoa(Array.from(new TextEncoder().encode(text), c => String.fromCharCode(c)).join(""));
-const fromB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,"")), c => c.charCodeAt(0)));
-
-async function put(path, content){
-  const old = await api(path);
-  await api(path, {message: "Update " + path, content, ...(old && {sha: old.sha})});
-}
-async function changeData(change){
-  const old = await api("data.json");
-  const data = old ? JSON.parse(fromB64(old.content)) : {};
-  change(data);
-  await api("data.json", {message: "Update journal", content: toB64(JSON.stringify(data, null, 2)), ...(old && {sha: old.sha})});
-  return data;
-}
-const readB64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
-
-async function run(form, job){
-  const btn = form.querySelector("button"); btn.disabled = true; say("Saving…");
-  try{ await job(); form.reset(); $("#date").valueAsDate = new Date(); say("Saved ✓ Your site updates in a minute or two."); }
-  catch(e){ say(e.message); }
-  btn.disabled = false;
-}
-
-$("#add").onsubmit = e => { e.preventDefault(); run(e.target, () => changeData(d => {
-  (d[$("#type").value] ||= []).unshift({title: $("#title").value.trim(), date: $("#date").value, rating: +$("#rating").value, note: $("#note").value.trim()});
-})); };
-
-$("#up").onsubmit = e => { e.preventDefault(); run(e.target, async () => {
-  const group = $("#group").value, title = $("#name").value.trim(), path = "files/" + Date.now() + ".pdf";
-  await put(path, await readB64($("#doc").files[0]));
-  await changeData(d => (d[group] ||= []).unshift({title, file: path}));
-}); };
-
-$("#pic").onsubmit = e => { e.preventDefault(); run(e.target, async () => {
-  // shrink the picture so the site stays fast
-  const bmp = await createImageBitmap($("#img").files[0]);
-  const k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
-  const c = document.createElement("canvas"); c.width = bmp.width * k; c.height = bmp.height * k;
-  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-  await put("photo" + $("#slot").value + ".jpg", c.toDataURL("image/jpeg", .85).split(",")[1]);
-}); };
-
-function draw(data){
-  $("#list").textContent = "";
-  Object.keys(data).forEach(group => data[group].forEach(item => {
-    const b = document.createElement("button");
-    b.className = "item file"; b.style.cssText = "width:100%;background:none;border-width:1px 0 0;text-align:left";
-    b.textContent = "✕ " + item.title;
-    b.onclick = async () => {
-      if(!confirm("Remove “" + item.title + "” from the site?")) return;
-      try{ draw(await changeData(d => { d[group] = d[group].filter(x => JSON.stringify(x) !== JSON.stringify(item)); })); say("Removed ✓"); }
-      catch(e){ say(e.message); }
-    };
-    $("#list").append(b);
-  }));
-  if(!$("#list").children.length) $("#list").textContent = "Nothing yet.";
-}
-$("#load").onclick = async () => {
-  try{ const f = await api("data.json"); draw(f ? JSON.parse(fromB64(f.content)) : {}); say("Loaded."); }
-  catch(e){ say(e.message); }
-};
-</script>
+<script src="bcs-config.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>
