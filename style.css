@@ -139,8 +139,8 @@ footer{text-align:center;padding:40px 16px 10px}
 @media(min-width:760px){.stage{grid-column:span 2;grid-row:span 2;height:auto;min-height:560px}.pic{left:30%;width:40%}.side.l{left:28px}.side.r{right:28px}}
 
 /* ===== full-screen editorial hero ===== */
-.stage.hero{height:100svh;min-height:640px;border:0;border-radius:0;background:radial-gradient(80% 55% at 50% 42%,#2e2e32,#151517 70%);margin:0}
-.hero .pic{top:38%;height:19%;left:26%;width:50%}
+.stage.hero{height:min(540px,72svh);min-height:430px;border:0;border-radius:0 0 28px 28px;background:radial-gradient(80% 55% at 50% 42%,#2e2e32,#151517 70%);margin:0}
+.hero .pic{top:37.5%;height:20%;left:26%;width:50%}
 .hero .side{font-family:var(--mono)}
 .hero .side.l{left:16px;width:23%}
 .hero .side .n{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:4.4rem;color:#b9b7b1;letter-spacing:0;line-height:.9}
@@ -157,7 +157,7 @@ footer{text-align:center;padding:40px 16px 10px}
 .scroll{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);z-index:20;font-family:var(--mono);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:#8d8a84;animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translate(-50%,6px)}}
 @media(min-width:760px){
-  .stage.hero{grid-column:auto;grid-row:auto;min-height:680px}
+  .stage.hero{grid-column:auto;grid-row:auto;min-height:0;height:620px}
   .hero .pic{left:32%;width:36%}
   .hero .side.l{left:6%}.hero .side.tl{left:6%}.hero .side.r{right:6%}.hero .side.r.m{right:6%}
 }
