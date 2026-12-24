@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const say = t => { $("#msg").textContent = t; };
 const KEYS = ["owner","repo","token"];
 try{ KEYS.forEach(k => $("#"+k).value = localStorage.getItem("ed_"+k) || ""); $("#keep").checked = !!$("#token").value; }catch(e){}
-$("#date").valueAsDate = new Date();
+$("#date").valueAsDate = new Date(); $("#bdate").valueAsDate = new Date();
 
 function remember(){
   try{ KEYS.forEach(k => {
@@ -43,7 +43,7 @@ const readB64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onl
 
 async function run(form, job){
   const btn = form.querySelector("button"); btn.disabled = true; say("Saving…");
-  try{ await job(); form.reset(); $("#date").valueAsDate = new Date(); say("Saved ✓ Your site updates in a minute or two."); }
+  try{ await job(); form.reset(); $("#date").valueAsDate = new Date(); $("#bdate").valueAsDate = new Date(); say("Saved ✓ Your site updates in a minute or two."); }
   catch(e){ say(e.message); }
   btn.disabled = false;
 }
@@ -86,3 +86,29 @@ $("#load").onclick = async () => {
   try{ const f = await api("data.json"); draw(f ? JSON.parse(fromB64(f.content)) : {}); say("Loaded."); }
   catch(e){ say(e.message); }
 };
+
+/* ---- BCS posts ---- */
+const stSel = $("#bstage"), sbSel = $("#bsubject");
+BCS.stages.forEach(s => stSel.add(new Option(s.name, s.id)));
+function fillSubjects(){
+  sbSel.textContent = "";
+  BCS.stages.find(s => s.id === stSel.value).subjects.forEach(x => sbSel.add(new Option(x, x)));
+}
+stSel.onchange = fillSubjects; fillSubjects();
+$("#bform").addEventListener("reset", () => setTimeout(fillSubjects));
+
+async function shrink(file){
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas"); c.width = bmp.width * k; c.height = bmp.height * k;
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", .85).split(",")[1];
+}
+
+$("#bform").onsubmit = e => { e.preventDefault(); run(e.target, async () => {
+  const post = {stage: stSel.value, subject: sbSel.value, title: $("#btitle").value.trim(), text: $("#btext").value.trim(), date: $("#bdate").value};
+  const img = $("#bimg").files[0], pdf = $("#bpdf").files[0], id = Date.now();
+  if(img){ post.image = "bcs/" + id + ".jpg"; await put(post.image, await shrink(img)); }
+  if(pdf){ post.file = "bcs/" + id + ".pdf"; await put(post.file, await readB64(pdf)); }
+  await changeData(d => { (d.bcs ||= []).unshift(post); });
+}); };
